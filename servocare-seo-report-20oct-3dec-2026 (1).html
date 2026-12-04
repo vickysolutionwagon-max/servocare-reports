@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Servocare SEO Report: 20 Oct to 3 Dec 2026</title>
+<style>
+
+:root{
+  /* Layout: fixed left rail (logo/nav/progress) + single active report panel on the right, paged one section at a time */
+  --bg:#FAF6F0; --surface:#FFFFFF; --surface-2:#F1E9DC; --border:#E4D9C6;
+  --text:#2A241D; --text-muted:#786C5C; --text-faint:#A79C89;
+  --accent:#4a3aa7; --accent-soft:#EEEBFA; --accent-2:#eb6834; --accent-2-soft:#FCE9DF;
+  --good:#3E8C5B; --good-soft:#E7F3EB; --warn:#C4862B; --warn-soft:#FAF0DF; --critical:#C1483F; --critical-soft:#FBEAE8;
+  --shadow: 0 1px 2px rgba(42,36,29,.06), 0 8px 24px -12px rgba(42,36,29,.18);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#18140F; --surface:#221C15; --surface-2:#2B2419; --border:#3B3122;
+    --text:#EEE7DA; --text-muted:#AB9E8A; --text-faint:#786C58;
+    --accent:#9085e9; --accent-soft:#2A2647; --accent-2:#d95926; --accent-2-soft:#3A2416;
+    --good:#63BA85; --good-soft:#17301F; --warn:#E0A748; --warn-soft:#332711; --critical:#E1786F; --critical-soft:#361E1B;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#18140F; --surface:#221C15; --surface-2:#2B2419; --border:#3B3122;
+  --text:#EEE7DA; --text-muted:#AB9E8A; --text-faint:#786C58;
+  --accent:#9085e9; --accent-soft:#2A2647; --accent-2:#d95926; --accent-2-soft:#3A2416;
+  --good:#63BA85; --good-soft:#17301F; --warn:#E0A748; --warn-soft:#332711; --critical:#E1786F; --critical-soft:#361E1B;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);margin:0;padding-inline:0}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;margin:0;font-weight:600}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.app{display:flex;min-height:100dvh;max-width:1400px;margin:0 auto}
+
+/* ---------- Rail ---------- */
+.rail{
+  width:280px;flex:0 0 280px;border-right:1px solid var(--border);
+  padding:28px 20px;display:flex;flex-direction:column;gap:24px;
+  position:sticky;top:0;align-self:flex-start;height:100dvh;overflow-y:auto;
+}
+.brand{display:flex;flex-direction:column;gap:10px}
+.brand img{width:132px;height:auto;display:block}
+.brand img.onlight{background:#fff;padding:8px 10px;border-radius:10px;box-sizing:content-box;width:112px}
+.brand .meta{font-size:12.5px;color:var(--text-muted);line-height:1.6}
+.brand .meta b{color:var(--text);font-weight:600}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-soft);border-radius:100px;padding:4px 10px;width:fit-content;font-weight:600;
+}
+nav.steps{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+nav.steps button{
+  all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:8px;
+  font-size:13.5px;color:var(--text-muted);transition:background .15s,color .15s;
+}
+nav.steps button:hover{background:var(--surface-2);color:var(--text)}
+nav.steps button.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.steps button .n{
+  font-family:var(--mono);font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);flex:0 0 20px;color:var(--text-faint);
+}
+nav.steps button.active .n{border-color:var(--accent);color:var(--accent)}
+nav.steps button.done .n{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.rail-foot{margin-top:auto;font-size:11.5px;color:var(--text-faint);line-height:1.6;border-top:1px solid var(--border);padding-top:16px}
+.theme-toggle{all:unset;cursor:pointer;font-size:12px;color:var(--text-muted);border:1px solid var(--border);border-radius:100px;padding:6px 12px;width:fit-content;display:flex;align-items:center;gap:6px}
+.theme-toggle:hover{color:var(--text);border-color:var(--text-faint)}
+
+/* ---------- Site switcher ---------- */
+.siteswitch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px;background:var(--surface-2);border-radius:100px;border:1px solid var(--border);width:fit-content}
+.siteswitch button{
+  all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text-muted);padding:7px 14px;border-radius:100px;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.siteswitch button:hover{color:var(--text)}
+.siteswitch button.active{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+.siteswitch button.soon{opacity:.5;cursor:default}
+.siteswitch button.soon:hover{color:var(--text-muted)}
+.sitebar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sitebar .hint{font-size:11.5px;color:var(--text-faint)}
+
+/* ---------- Main ---------- */
+main{flex:1;min-width:0;padding:36px 44px 80px;position:relative;overflow:hidden}
+.panelstage{position:relative}
+.panel{display:none;animation:fadein .4s cubic-bezier(.22,.61,.36,1)}
+.panel.active{display:block}
+.panel.leaving{display:block;animation:fadeout .25s ease forwards}
+@keyframes fadein{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+
+.barfill[data-w]{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.tile.pop{animation:popin .5s both}
+.grid .tile.pop:nth-child(2){animation-delay:.06s}.grid .tile.pop:nth-child(3){animation-delay:.12s}.grid .tile.pop:nth-child(4){animation-delay:.18s}.grid .tile.pop:nth-child(5){animation-delay:.24s}.grid .tile.pop:nth-child(6){animation-delay:.3s}
+@keyframes popin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.tl{list-style:none;margin:6px 0 14px;padding:0 0 0 22px;position:relative}
+.tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--border);border-radius:2px}
+.tl li{position:relative;display:flex;flex-direction:column;gap:2px;padding:0 0 14px;font-size:14px;line-height:1.5;animation:tlin .5s both;animation-delay:calc(var(--d)*.12s + .2s)}
+.tl li:last-child{padding-bottom:0}
+.tl li b{font-family:var(--mono);font-size:13px}
+.tl li span:not(.dot){color:var(--text-muted)}
+.tl .dot{position:absolute;left:-22px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--text-faint)}
+.tl .hit .dot{border-color:var(--good);background:var(--good)}
+.tl .cut .dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft, rgba(0,0,0,.08))}
+@keyframes tlin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.ba{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
+@media (prefers-reduced-motion:reduce){.tile.pop,.tl li{animation:none}.barfill[data-w]{transition:none}}
+
+.tile.hl{border-color:var(--good);background:linear-gradient(180deg,var(--good-soft),var(--surface) 70%)}
+.win{color:var(--good);font-weight:700}
+.bad{color:var(--critical);font-weight:700}
+.tl .warn .dot{border-color:var(--critical);background:var(--critical)}
+.cmp{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;margin:10px 0 14px;border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:14px}
+.cmp.three{grid-template-columns:1.5fr 1fr 1fr}
+.cmp>div{padding:9px 12px;border-top:1px solid var(--border);font-family:var(--mono);font-variant-numeric:tabular-nums;min-width:0}
+.cmp>.ch,.cmp>.cl{font-family:inherit}
+.cmp>.ch{border-top:0;background:var(--surface-2);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted)}
+.cmp>div:nth-child(-n+4){border-top:0}
+.cmp.three>div:nth-child(4){border-top:1px solid var(--border)}
+.cmp>.cl{font-weight:600;color:var(--text)}
+.cmp>.win{background:var(--good-soft)}
+.cmp>.bad{background:var(--critical-soft)}
+@media (max-width:560px){.cmp{font-size:12.5px}.cmp>div{padding:8px 7px}}
+.barrow .val.win{color:var(--good)}
+.wbwrap{margin:10px 0 6px}
+.wbars{display:flex;align-items:flex-end;gap:4px;height:130px;border-bottom:1px solid var(--border)}
+.wbcol{flex:1;height:100%;display:flex;align-items:flex-end;min-width:0}
+.wb{width:100%;border-radius:4px 4px 0 0;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.wb.pre{background:var(--text-faint);opacity:.55}
+.wb.cut{background:var(--accent-2)}
+.wb.post{background:var(--accent)}
+.wbcol:hover .wb{filter:brightness(1.15)}
+.wbaxis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-faint);margin-top:6px;gap:8px}
+.wbaxis .mid{color:var(--accent-2);font-weight:600;text-align:center}
+.card.alert{border-color:var(--critical);background:linear-gradient(180deg,var(--critical-soft),var(--surface) 60%)}
+.card.hlcard{border-color:var(--good);background:linear-gradient(180deg,var(--good-soft),var(--surface) 70%)}
+@media (prefers-reduced-motion:reduce){.wb{transition:none}}
+@keyframes fadeout{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px) scale(.99)}}
+.siteswap{animation:siteswap .45s cubic-bezier(.22,.61,.36,1)}
+@keyframes siteswap{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel,.siteswap{animation:none}}
+
+.panel-head{display:flex;flex-direction:column;gap:8px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.eyebrow{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
+.panel-head h2{font-size:28px}
+.panel-head p{margin:0;color:var(--text-muted);font-size:14.5px;max-width:640px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:28px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.tile .label{font-size:11.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.tile .value{font-size:26px;font-weight:600;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tile .delta{font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px}
+.tile .delta.up{color:var(--good);background:var(--good-soft)}
+.tile .delta.down{color:var(--critical);background:var(--critical-soft)}
+.tile .delta.flat{color:var(--text-muted);background:var(--surface-2)}
+.tile .sub{font-size:12px;color:var(--text-faint);margin-top:4px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:22px}
+.card h3{font-size:16px;margin-bottom:4px}
+.card .cardnote{font-size:12.5px;color:var(--text-faint);margin-bottom:16px}
+.prose{font-size:14.5px;line-height:1.75;color:var(--text);max-width:680px}
+.prose + .prose{margin-top:12px}
+.prose b{color:var(--text);font-weight:600}
+
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+@media (max-width:880px){.two-col{grid-template-columns:1fr}}
+
+/* bars */
+.barlist{display:flex;flex-direction:column;gap:12px}
+.barrow{display:grid;grid-template-columns:150px 1fr 56px;align-items:center;gap:10px;font-size:13px}
+.barrow .name{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bartrack{background:var(--surface-2);border-radius:5px;height:10px;overflow:hidden;min-width:0}
+.barfill{height:100%;border-radius:5px;background:var(--accent)}
+.barfill.alt{background:var(--accent-2)}
+.barrow .val{text-align:right;color:var(--text-muted);font-size:12.5px}
+
+/* mini line chart */
+.chartwrap{position:relative}
+.linechart{width:100%;height:auto;display:block;overflow:visible}
+.linechart .grid-line{stroke:var(--border);stroke-width:1}
+.linechart .axis-label{fill:var(--text-faint);font-size:9px;font-family:var(--mono)}
+.linechart .area{fill:var(--accent);opacity:.08}
+.linechart .line{fill:none;stroke:var(--accent);stroke-width:2}
+.linechart .line.alt{stroke:var(--accent-2)}
+.linechart .area.alt{fill:var(--accent-2);opacity:.08}
+.linechart .dot{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.linechart .dot.alt{stroke:var(--accent-2)}
+.hoverline{stroke:var(--text-faint);stroke-width:1;stroke-dasharray:2 3;opacity:0}
+.tooltip{
+  position:absolute;pointer-events:none;background:var(--text);color:var(--bg);font-family:var(--mono);
+  font-size:11.5px;padding:7px 10px;border-radius:7px;opacity:0;transition:opacity .1s;white-space:nowrap;transform:translate(-50%,-115%);z-index:5;
+  box-shadow:var(--shadow);line-height:1.5;
+}
+.legend{display:flex;gap:16px;margin-top:14px;font-size:12px;color:var(--text-muted);flex-wrap:wrap}
+.legend .dot2{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+
+/* lists */
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.checklist li{display:flex;gap:12px;font-size:14px;line-height:1.6;align-items:flex-start}
+.checklist .ico{flex:0 0 20px;height:20px;width:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.checklist .ico.ok{background:var(--good-soft);color:var(--good)}
+.checklist .ico.next{background:var(--accent-soft);color:var(--accent)}
+
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{font-size:12px;padding:5px 12px;border-radius:100px;border:1px solid var(--border);color:var(--text-muted);background:var(--surface-2);display:flex;align-items:center;gap:6px}
+.pill .imp{font-family:var(--mono);color:var(--accent-2);font-weight:600}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-faint);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--border)}
+td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--text)}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+
+.footnav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--border)}
+.footbtn{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--accent);padding:10px 16px;border-radius:8px;background:var(--accent-soft)}
+.footbtn:hover{filter:brightness(1.05)}
+.footbtn[disabled]{opacity:.35;pointer-events:none}
+.footdots{display:flex;gap:6px}
+.footdots span{width:6px;height:6px;border-radius:50%;background:var(--border)}
+.footdots span.active{background:var(--accent);width:16px;border-radius:3px}
+
+.linkbtn{
+  display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--accent);
+  background:var(--accent-soft);border-radius:9px;padding:10px 16px;text-decoration:none;margin-top:14px;
+}
+.linkbtn:hover{filter:brightness(1.05)}
+
+.comingsoon{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:60px 8px}
+.comingsoon .icon{font-size:32px}
+.comingsoon h3{font-size:20px}
+.comingsoon p{color:var(--text-muted);font-size:14px;max-width:420px;margin:0}
+
+@media (max-width:900px){
+  .app{flex-direction:column}
+  .rail{position:static;width:100%;flex:none;height:auto;border-right:none;border-bottom:1px solid var(--border);
+    flex-direction:row;align-items:center;overflow-x:auto;padding:16px 16px;gap:16px}
+  .brand{flex-direction:row;align-items:center;gap:12px}
+  .brand .meta{display:none}
+  nav.steps{flex-direction:row;margin-top:0}
+  nav.steps button span.label{display:none}
+  .rail-foot,.theme-toggle{display:none}
+  main{padding:24px 16px 60px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .barrow{grid-template-columns:96px 1fr 44px}
+}
+
+/* ---------- report additions ---------- */
+.cltbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.cltbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);text-align:right;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--border)}
+.cltbl th:first-child,.cltbl td:first-child{text-align:left}
+.cltbl td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;vertical-align:top}
+.cltbl td:first-child{font-family:var(--sans);font-weight:500}
+.cltbl td.txt{font-family:var(--sans);text-align:left;font-weight:400;color:var(--text-muted)}
+.cltbl tr:last-child td{border-bottom:none}
+.cltbl tr{transition:background .2s}
+.cltbl tr:hover td{background:var(--accent-soft)}
+.cltbl .up{color:var(--good);font-weight:600}
+.clwrap{overflow-x:auto}
+.cltag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;font-family:var(--sans);white-space:nowrap}
+.cltag.good{color:var(--good);background:var(--good-soft)}
+.cltag.acc{color:var(--accent);background:var(--accent-soft)}
+.srclabel{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:12px 0 12px}
+.srclabel:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:ping 2.4s infinite}
+.srclabel.ga:before{background:var(--accent-2)}
+.srclabel.sm:before{background:var(--good)}
+.srclabel.cl:before{background:#2a9d8f}
+.srclabel.gbp:before{background:var(--warn)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(74,58,167,.35)}70%{box-shadow:0 0 0 8px rgba(74,58,167,0)}100%{box-shadow:0 0 0 0 rgba(74,58,167,0)}}
+
+/* entrance animations */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.92)}60%{opacity:1;transform:scale(1.02)}100%{transform:scale(1)}}
+.panel.active .tile{animation:pop .55s cubic-bezier(.2,.7,.2,1) both}
+.panel.active .grid .tile:nth-child(2){animation-delay:.07s}
+.panel.active .grid .tile:nth-child(3){animation-delay:.14s}
+.panel.active .grid .tile:nth-child(4){animation-delay:.21s}
+.panel.active .card,.panel.active .rule,.panel.active .sheets{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:.18s}
+.tile,.card{transition:transform .25s ease, box-shadow .25s ease}
+.tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px -14px rgba(74,58,167,.35)}
+.card:hover{box-shadow:0 18px 40px -22px rgba(42,36,29,.35)}
+.panel-head h2{background:linear-gradient(90deg,var(--text) 0%,var(--accent) 50%,var(--text) 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.panel-head:after{content:"";display:block;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:3px;margin-top:6px;animation:grow 1s .2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes grow{to{width:120px}}
+.badge-live{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--good);background:var(--good-soft);padding:4px 12px;border-radius:999px}
+.badge-live:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--good);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* charts */
+.chart svg{width:100%;height:auto;display:block}
+.chart .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.8s .25s cubic-bezier(.4,.1,.2,1) forwards}
+.chart .draw.i{animation-delay:.05s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chart .area{opacity:0;animation:fadein 1s 1.2s forwards}
+.chart circle{opacity:0;animation:fadein .5s forwards}
+@keyframes fadein{to{opacity:1}}
+.chart .legend{display:flex;gap:16px;font-size:12px;color:var(--text-muted);margin-top:8px;flex-wrap:wrap}
+.chart .legend span:before{content:"";display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--accent)}
+.chart .legend span.i:before{background:var(--accent-2)}
+.chart .legend span.m:before{background:var(--text-faint);height:10px;width:2px}
+
+/* paired month bars */
+.mbars{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.mrow{display:grid;grid-template-columns:130px 1fr 150px;gap:12px;align-items:center;font-size:13.5px}
+.mrow .tracks{display:flex;flex-direction:column;gap:5px}
+.mrow .tr{height:12px;background:var(--surface-2);border-radius:6px;overflow:hidden}
+.mrow .fl{height:100%;width:0;border-radius:6px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.mrow .fl.o{background:var(--accent-2)}
+.mrow .fl.n{background:var(--accent)}
+.mrow .v{font-family:var(--mono);font-size:12.5px;color:var(--text-muted);text-align:right}
+.mkey{display:flex;gap:16px;font-size:12px;color:var(--text-muted)}
+.mkey span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--accent)}
+.mkey span.o:before{background:var(--accent-2)}
+
+.rule{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;line-height:1.6;margin-bottom:18px}
+.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:22px}
+.sheet{display:flex;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--surface);text-decoration:none;color:var(--text);box-shadow:var(--shadow);transition:transform .25s, border-color .25s}
+.sheet:hover{transform:translateY(-3px);border-color:var(--accent)}
+.sheet .ic{width:38px;height:38px;border-radius:10px;background:#E7F3EB;color:#1E8E3E;display:grid;place-items:center;font-weight:700;font-size:18px}
+.sheet b{display:block;font-size:14.5px}
+.sheet small{color:var(--text-muted);font-size:12px}
+.panelstage{min-height:60vh}
+@media (prefers-reduced-motion: reduce){*,*:before,*:after{animation:none!important;transition:none!important}.chart .draw{stroke-dashoffset:0}.chart .area,.chart circle{opacity:1}.panel-head:after{width:120px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <div style="font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.2">Servocare<br>Lifesciences</div>
+      <span class="tag">SEO Progress Report</span>
+      <div class="meta">
+        <div><b>Focus</b> — Indigammy, Contiderma, Auravista</div>
+        <div><b>Also covers</b> — Servocare GBP, leads on all 6 websites</div>
+        <div><b>Period</b> — 20 Oct – 3 Dec 2026</div>
+        <div><b>Compared with</b> — 5 Sep – 19 Oct 2026</div>
+        <div><b>Prepared by</b> — Vicky Pandey</div>
+        <div><b>Date</b> — 4 Dec 2026</div>
+      </div>
+    </div>
+    <nav class="steps" id="steps"></nav>
+    <button class="theme-toggle" id="themeToggle" type="button"><span id="themeIcon">&#9788;</span> <span id="themeLabel">System theme</span></button>
+    <div class="rail-foot">Data sources: website CMS, Google Search Console, Google Analytics, Microsoft Clarity, Semrush, Google Business Profile and our off-page tracking sheets.</div>
+  </aside>
+  <main><div class="panelstage" id="main"></div></main>
+</div>
+
+<script>
+const GSC = {"indigammy": [[905, 5, 95], [906, 4, 141], [907, 7, 113], [908, 6, 144], [909, 16, 153], [910, 15, 125], [911, 2, 107], [912, 11, 140], [913, 7, 156], [914, 5, 131], [915, 8, 156], [916, 11, 119], [917, 6, 118], [918, 6, 126], [919, 7, 128], [920, 4, 77], [921, 12, 103], [922, 10, 106], [923, 10, 105], [924, 18, 108], [925, 11, 122], [926, 3, 68], [927, 14, 99], [928, 3, 104], [929, 16, 122], [930, 13, 141], [1001, 11, 145], [1002, 4, 122], [1003, 10, 111], [1004, 7, 96], [1005, 8, 116], [1006, 9, 130], [1007, 8, 143], [1008, 8, 129], [1009, 5, 109], [1010, 3, 95], [1011, 1, 118], [1012, 6, 107], [1013, 11, 130], [1014, 5, 116], [1015, 1, 117], [1016, 15, 135], [1017, 6, 125], [1018, 7, 120], [1019, 3, 197], [1020, 5, 162], [1021, 9, 146], [1022, 8, 210], [1023, 7, 166], [1024, 8, 122], [1025, 6, 178], [1026, 9, 159], [1027, 10, 178], [1028, 4, 164], [1029, 8, 133], [1030, 8, 168], [1031, 7, 135], [1101, 15, 174], [1102, 10, 202], [1103, 10, 191], [1104, 17, 195], [1105, 2, 164], [1106, 3, 163], [1107, 7, 134], [1108, 1, 140], [1109, 7, 145], [1110, 6, 174], [1111, 22, 212], [1112, 15, 278], [1113, 10, 303], [1114, 17, 228], [1115, 13, 339], [1116, 16, 371], [1117, 17, 430], [1118, 15, 402], [1119, 16, 512], [1120, 12, 508], [1121, 9, 355], [1122, 17, 366], [1123, 25, 447], [1124, 23, 478], [1125, 17, 502], [1126, 16, 506], [1127, 13, 389], [1128, 17, 350], [1129, 25, 439], [1130, 23, 496], [1201, 23, 615], [1202, 17, 572], [1203, 10, 371]], "contiderma": [[905, 0, 12], [906, 0, 11], [907, 1, 16], [908, 2, 23], [909, 1, 14], [910, 0, 19], [911, 0, 5], [912, 0, 9], [913, 0, 13], [914, 0, 14], [915, 4, 25], [916, 0, 13], [917, 0, 10], [918, 0, 16], [919, 1, 10], [920, 1, 11], [921, 0, 24], [922, 0, 16], [923, 0, 16], [924, 1, 14], [925, 1, 5], [926, 0, 12], [927, 0, 6], [928, 0, 8], [929, 0, 2], [930, 0, 12], [1001, 0, 4], [1002, 0, 1], [1003, 0, 4], [1004, 0, 1], [1005, 0, 4], [1006, 0, 9], [1007, 0, 2], [1008, 0, 1], [1009, 0, 3], [1010, 0, 7], [1011, 1, 8], [1012, 1, 12], [1013, 2, 9], [1014, 5, 29], [1015, 1, 18], [1016, 2, 17], [1017, 3, 15], [1018, 1, 29], [1019, 1, 21], [1020, 3, 22], [1021, 4, 27], [1022, 8, 48], [1023, 2, 31], [1024, 6, 41], [1025, 4, 37], [1026, 5, 34], [1027, 5, 58], [1028, 4, 65], [1029, 5, 52], [1030, 2, 40], [1031, 3, 61], [1101, 3, 70], [1102, 3, 52], [1103, 14, 81], [1104, 2, 58], [1105, 5, 54], [1106, 4, 58], [1107, 6, 57], [1108, 0, 65], [1109, 4, 52], [1110, 3, 65], [1111, 3, 58], [1112, 3, 35], [1113, 6, 36], [1114, 4, 49], [1115, 7, 53], [1116, 7, 39], [1117, 8, 47], [1118, 2, 38], [1119, 2, 38], [1120, 6, 39], [1121, 1, 32], [1122, 4, 43], [1123, 3, 41], [1124, 1, 41], [1125, 3, 59], [1126, 1, 41], [1127, 2, 41], [1128, 4, 41], [1129, 4, 35], [1130, 3, 58], [1201, 4, 52], [1202, 4, 75], [1203, 2, 47]], "auravista": [[1014, 0, 0], [1015, 0, 2], [1016, 0, 0], [1017, 0, 0], [1018, 0, 0], [1019, 0, 0], [1020, 0, 1], [1021, 0, 0], [1022, 0, 0], [1023, 0, 1], [1024, 0, 1], [1025, 0, 4], [1026, 0, 2], [1027, 3, 13], [1028, 0, 12], [1029, 0, 2], [1030, 1, 6], [1031, 0, 3], [1101, 0, 2], [1102, 2, 4], [1103, 0, 4], [1104, 1, 9], [1105, 0, 3], [1106, 1, 7], [1107, 0, 1], [1108, 0, 3], [1109, 2, 19], [1110, 4, 15], [1111, 5, 12], [1112, 2, 15], [1113, 4, 18], [1114, 2, 11], [1115, 0, 8], [1116, 2, 18], [1117, 3, 13], [1118, 2, 28], [1119, 3, 22], [1120, 1, 21], [1121, 0, 18], [1122, 3, 26], [1123, 0, 18], [1124, 3, 25], [1125, 5, 26], [1126, 4, 26], [1127, 5, 36], [1128, 0, 14], [1129, 4, 32], [1130, 0, 37], [1201, 8, 69], [1202, 2, 49], [1203, 3, 35]]};
+const SHEETS = {
+  indigammy:'https://docs.google.com/spreadsheets/d/1mduBoEenaB8V63JrKVFgbQ-dVJHYZ_T7BHACCzsKsPE/edit?usp=sharing',
+  contiderma:'https://docs.google.com/spreadsheets/d/1Paf1RORl1KmT5ipMIBSPoEVbNWHKLvIJEc_fOfvz1jo/edit?usp=sharing',
+  auravista:'https://docs.google.com/spreadsheets/d/1798BaxIU6nefvQX5A6B1uMieSa_v3Y3iVsHCF0h9zBw/edit?usp=sharing'
+};
+
+const SECTIONS = [
+  {id:'overview', label:'Overview', fn:overviewPanel},
+  {id:'leads', label:'Leads (all 6 sites)', fn:leadsPanel},
+  {id:'indigammy', label:'Indigammy', fn:indigammyPanel},
+  {id:'contiderma', label:'Contiderma', fn:contidermaPanel},
+  {id:'auravista', label:'Auravista', fn:auravistaPanel},
+  {id:'gbp', label:'Servocare GBP', fn:gbpPanel},
+  {id:'offpage', label:'Off-Page Work', fn:offpagePanel},
+  {id:'next', label:'Growth Plan', fn:nextPanel},
+];
+
+function head(n,title,sub){ return `<div class="panel-head"><span class="eyebrow">Section ${n} of ${SECTIONS.length}</span><h2>${title}</h2><p>${sub}</p></div>`; }
+function tile(label,val,sub,hl,delta){ const isNum=typeof val==='number'; return `<div class="tile pop ${hl?'hl':''}"><div class="label">${label}</div><div class="value num">${isNum?`<span class="cnt" data-to="${val}" ${String(val).includes('.')?'data-dec="1"':''}>0</span>`:val}${delta?` ${delta}`:''}</div><div class="sub">${sub}</div></div>`; }
+const up=t=>`<span class="delta up">${t}</span>`;
+function table(cols, rows){ return `<div class="clwrap"><table class="cltbl"><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td${typeof c==='object'&&c&&c.t?' class="txt"':''}>${typeof c==='object'&&c?c.v:c}</td>`).join('')}</tr>`).join('')}</table></div>`; }
+const T=v=>({t:1,v});
+const ok=s=>`<li><span class="ico ok">&#10003;</span><span>${s}</span></li>`;
+const nx=s=>`<li><span class="ico next">&#8594;</span><span>${s}</span></li>`;
+function lab(k){ const m=Math.floor(k/100), d=k%100; return d+' '+['','','','','','','','','','Sep','Oct','Nov','Dec'][m]; }
+
+function chart(key, marker){
+  const D=GSC[key], W=780, H=210, P=30;
+  const mc=Math.max(1,...D.map(d=>d[1])), mi=Math.max(1,...D.map(d=>d[2]));
+  const x=i=>P+i*(W-2*P)/Math.max(1,D.length-1);
+  const yc=v=>H-P-v/mc*(H-2*P), yi=v=>H-P-v/mi*(H-2*P);
+  const line=(f,idx)=>D.map((d,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${f(d[idx]).toFixed(1)}`).join(' ');
+  const area=`${line(yc,1)} L${x(D.length-1)},${H-P} L${x(0)},${H-P} Z`;
+  const mIdx=marker?D.findIndex(d=>d[0]>=marker):-1;
+  const ticks=D.map((d,i)=>((d[0]%100===1&&i>2&&i<D.length-4)||i===0||i===D.length-1)?`<text x="${x(i)}" y="${H-9}" font-size="11" text-anchor="middle" fill="var(--text-faint)">${lab(d[0])}</text>`:'').join('');
+  const mk=mIdx>0?`<line x1="${x(mIdx)}" y1="${P-8}" x2="${x(mIdx)}" y2="${H-P}" stroke="var(--text-faint)" stroke-dasharray="4 4"/><text x="${x(mIdx)+6}" y="${P-10}" font-size="11" fill="var(--text-muted)">20 Oct: this report starts</text>`:'';
+  const gid='g'+key;
+  const dots=D.map((d,i)=>`<circle cx="${x(i)}" cy="${yc(d[1])}" r="2.4" fill="var(--accent)" style="animation-delay:${(0.3+1.6*i/D.length).toFixed(2)}s"><title>${lab(d[0])}: ${d[1]} clicks, ${d[2]} impressions</title></circle>`).join('');
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily Google clicks and impressions">
+    <defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".22"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="var(--border)"/>${mk}
+    <path class="area" d="${area}" fill="url(#${gid})"/>
+    <path class="draw i" d="${line(yi,2)}" fill="none" stroke="var(--accent-2)" stroke-width="1.6" opacity=".8"/>
+    <path class="draw" d="${line(yc,1)}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>${dots}${ticks}
+    <text x="${W-P}" y="14" font-size="11" text-anchor="end" fill="var(--text-faint)">peak ${mc} clicks / ${mi} impressions a day</text></svg>
+    <div class="legend"><span>Clicks</span><span class="i">Impressions (own scale)</span>${marker?'<span class="m">Start of this report</span>':''}</div></div>`;
+}
+
+/* ================= 1. OVERVIEW ================= */
+function overviewPanel(){
+  return `<section class="panel active">
+    ${head(1,'Results at a Glance','20 October to 3 December 2026, compared with the 45 days before. The main focus in this period was Indigammy, Contiderma and Auravista, along with the Servocare Google Business Profile.')}
+    <div class="grid">
+      ${tile('Real B2B leads &middot; all 6 sites',21,'quality-checked one by one',true)}
+      ${tile('Indigammy &middot; Google clicks',555,'up from 358',true,up('+55%'))}
+      ${tile('Contiderma &middot; Google clicks',179,'up from 29',true,up('6x'))}
+      ${tile('Servocare GBP &middot; Oct + Nov',760,'profile interactions, 161 calls',true,up('+35 to 51% YoY'))}
+    </div>
+    <div class="card">
+      <h3>Focus websites side by side</h3>
+      ${table(['Website','B2B leads','Google clicks','Impressions','Website sessions','Off-page links built'],[
+        ['Indigammy','6','555 <span class="up">+55%</span>','13,072 <span class="up">+139%</span>','1,142 <span class="up">+56%</span>','~50'],
+        ['Contiderma','7','179 <span class="up">6x</span>','2,166 <span class="up">4x</span>','948','~25'],
+        ['Auravista','<span class="cltag acc">Launch phase</span>','75','691','640','~70'],
+      ])}
+      <div class="cardnote" style="margin:12px 0 0">Clicks and impressions from Google Search Console, sessions from Google Analytics. Auravista went live on 14 October, so its numbers are from launch.</div>
+    </div>
+    <div class="card">
+      <h3>Highlights of the period</h3>
+      <ol class="tl">
+        <li style="--d:0" class="hit"><span class="dot"></span><b>Indigammy</b><span>Google impressions more than doubled and clicks grew 55%. November was the best month so far, with up to 25 clicks a day, and 6 B2B leads came through the website.</span></li>
+        <li style="--d:1" class="hit"><span class="dot"></span><b>Contiderma</b><span>Fully back in Google. Clicks grew from 29 to 179 and 7 B2B leads came in, with 123 product pages, 72 category fields and the homepage optimised and 7 new blogs published.</span></li>
+        <li style="--d:2" class="hit"><span class="dot"></span><b>Auravista</b><span>From launch to an established brand: first in Google for its brand name, 8 blogs live, Google Business Profile verified and about 70 off-page placements.</span></li>
+        <li style="--d:3" class="hit"><span class="dot"></span><b>Servocare GBP</b><span>760 interactions across October and November, with calls, chats, directions and website visits all higher than last year.</span></li>
+        <li style="--d:4" class="cut"><span class="dot"></span><b>Off-page growth</b><span>About 145 new quality placements across the three brands, all built on one clean, Google-friendly method.</span></li>
+      </ol>
+    </div>
+  </section>`;
+}
+
+/* ================= 2. LEADS ================= */
+function leadsPanel(){
+  return `<section class="panel active">
+    ${head(2,'Leads Across All Six Websites','Every enquiry from 20 October to 4 December, reviewed one by one in each website\'s CMS so that only genuine business enquiries are counted.')}
+    <div class="rule"><b>How leads are qualified.</b> An enquiry with a Drug Licence and GST number is B2B. An enquiry that asks for bulk supply, a hospital, a clinic, or stock for a shop or business is also counted as a qualified B2B lead. Single-product personal requests, test entries and automated messages are kept out, so the numbers below are business enquiries only.</div>
+    <div class="grid">
+      ${tile('Qualified B2B leads',21,'across all 6 websites',true)}
+      ${tile('Contiderma',7,'qualified B2B leads',true)}
+      ${tile('Indigammy',6,'qualified B2B leads',true)}
+      ${tile('Servochem',6,'qualified B2B leads, incl. a hospital supply request',true)}
+    </div>
+    <div class="card">
+      <h3>B2B leads by website</h3>
+      ${table(['Website','Qualified B2B leads','Type of enquiries'],[
+        ['Contiderma','<b>7</b>',T('Pharma companies, distributor, medical store, doctor, retail stockist')],
+        ['Indigammy','<b>6</b>',T('PCD franchise partners, stockist, pharma company, dermatologist (bulk)')],
+        ['Servochem','<b>6</b>',T('Pharmacy, hospital supply, ortho and gynae range buyers')],
+        ['Cardivista','<b>1</b>',T('Licensed business enquiry')],
+        ['Visionaire','<b>1</b>',T('Licensed business enquiry')],
+        ['Auravista','<span class="cltag acc">Launch phase</span>',T('Brand, GBP and content foundation in place for enquiries')],
+        ['<b>Total</b>','<b>21</b>',''],
+      ])}
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Indigammy &mdash; 6 B2B leads</h3>
+        ${table(['Date','Business / location','Qualified because'],[
+          ['23 Oct',T('Dermatologist, Coimbatore'),T('Direct bulk supply')],
+          ['3 Nov',T('PCD franchise, Azamgarh'),T('Drug Licence, product list request')],
+          ['4 Nov',T('Stockist (Trichobilt 5)'),T('Drug Licence + GST')],
+          ['21 Nov',T('PCD franchise (Elphaglow BR)'),T('Drug Licence + GST')],
+          ['29 Nov',T('PCD franchise terms'),T('GST, licence in process')],
+          ['1 Dec',T('Pharma company, Tiruvarur'),T('Drug Licence + GST')],
+        ])}
+      </div>
+      <div class="card">
+        <h3>Contiderma &mdash; 7 B2B leads</h3>
+        ${table(['Date','Business / location','Qualified because'],[
+          ['27 Oct',T('Retail stockist, Bareilly'),T('GST, shop stock order')],
+          ['2 Nov',T('Distributor, Gwalior'),T('Drug Licence + GST')],
+          ['10 Nov',T('Medical store, Andhra Pradesh'),T('Drug Licence, bulk')],
+          ['14 Nov',T('Doctor, Muzaffarnagar'),T('Drug Licence, PCD franchise')],
+          ['16 Nov',T('Pharma company, Moradabad'),T('Drug Licence + GST, cosmetic range')],
+          ['23 Nov',T('Pharma company, Mumbai'),T('Drug Licence + GST')],
+          ['2 Dec',T('Pharma business, Kurnool'),T('Drug Licence + GST, price list')],
+        ])}
+      </div>
+    </div>
+    <div class="card hlcard">
+      <h3>What the lead data shows</h3>
+      <ul class="checklist">
+        ${ok('<b>The Drug Licence and GST fields work.</b> Every enquiry can be qualified in minutes, so the sales team spends time only on real business enquiries.')}
+        ${ok('<b>Contiderma has become a lead source:</b> 7 qualified B2B leads in this period, the most of any website.')}
+        ${ok('<b>Indigammy is consistent:</b> 6 B2B leads in 45 days, keeping the same strong pace as the previous report.')}
+        ${ok('<b>Leads now come from across India:</b> Tamil Nadu, Uttar Pradesh, Madhya Pradesh, Andhra Pradesh and Maharashtra.')}
+      </ul>
+    </div>
+  </section>`;
+}
+
+/* ================= 3. INDIGAMMY ================= */
+function indigammyPanel(){
+  return `<section class="panel active">
+    ${head(3,'Indigammy','indigammy.com &middot; derma PCD franchise and third party manufacturing, pan-India.')}
+    <div class="srclabel">Google Search Console</div>
+    <div class="grid">
+      ${tile('Clicks',555,'up from 358',true,up('+55%'))}
+      ${tile('Impressions','13,072','up from 5,468',true,up('+139%'))}
+      ${tile('Average position',8.7,'steady on page 1',true)}
+      ${tile('Searches on page 1',404,'out of 631 search terms',true)}
+    </div>
+    <div class="card">
+      <h3>Daily clicks and impressions since September</h3>
+      <div class="cardnote">Impressions grew from about 120 a day in September to 400 to 600 a day from mid-November. The best days were 23 and 29 November with 25 clicks each.</div>
+      ${chart('indigammy',1020)}
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Top pages from Google</h3>
+        ${table(['Page','Clicks','Impr.'],[['Epicoat T50','72','464'],['Exmolyte SC','57','229'],['Homepage','54','628'],['Redimoist BFM','34','299'],['Elphaglow BR','30','233'],['Trichobilt Plus','28','205'],['Delume Z','26','198']])}
+      </div>
+      <div class="card">
+        <h3>B2B searches on page 1</h3>
+        ${table(['Search term','Impr.','Pos.'],[['what is pcd pharma','192','7.0'],['derma third party manufacturing','105','5.2'],['what is pcd pharma franchise','102','6.0'],['pcd pharma franchise meaning','101','8.4'],['derma pcd franchise in india','73','7.2'],['derma franchise company in chandigarh','53','6.8'],['derma pcd franchise company','27','5.6']])}
+        <div class="cardnote" style="margin:10px 0 0">Indigammy now shows for 204 B2B search terms with 2,238 impressions, up from 77 terms and 388 impressions in October alone.</div>
+      </div>
+    </div>
+    <div class="srclabel ga">Google Analytics</div>
+    <div class="grid">
+      ${tile('Sessions','1,142','up from 733',true,up('+56%'))}
+      ${tile('From Google search',653,'up from 487',true,up('+34%'))}
+      ${tile('Key events',14,'up from 10',true,up('+40%'))}
+      ${tile('AI assistant visits',8,'from ChatGPT and similar tools',true)}
+    </div>
+    <div class="srclabel cl">Microsoft Clarity</div>
+    <div class="grid">
+      ${tile('Real visits',989,'from 699 people',true)}
+      ${tile('Returning visitors','24%','237 visits from people who came back',true)}
+      ${tile('Contact and chat',24,'13 contact clicks and 11 chat opens',true)}
+      ${tile('Speed score','89/100','1.8 s load, zero JavaScript errors',true)}
+    </div>
+    <div class="srclabel sm">Semrush (India, 3 Dec)</div>
+    <div class="grid">
+      ${tile('Authority Score',7,'up from 2 on 19 Oct',true,up('3.5x'))}
+      ${tile('Referring domains','1.7K','up from 843 on 19 Oct',true)}
+      ${tile('Organic keywords',19,'tracked in India',true)}
+      ${tile('AI citations',1,'page cited by Gemini',true)}
+    </div>
+    <div class="card">
+      <h3>Work completed</h3>
+      <ul class="checklist">
+        ${ok('<b>6 new B2B blogs:</b> face cream manufacturers, beauty products manufacturers in Delhi, derma franchise company in Chandigarh, WHO-GMP certified third party manufacturer, third party manufacturing in Gujarat, and pharma contract manufacturing in India.')}
+        ${ok('<b>About Us page rebuilt</b> and the website positioned as a pan-India partner, with Panchkula as the manufacturing base.')}
+        ${ok('<b>Content strategy upgraded</b> to question-led pages that answer real buyer questions, built to appear in Google AI Overviews and AI assistants.')}
+        ${ok('<b>IndexNow connected</b>, so Bing and other search engines pick up new pages immediately.')}
+        ${ok('<b>Competitor research</b> on Certiderma and Cosmenova to find new content opportunities.')}
+        ${ok('<b>About 50 new off-page placements</b> pointing to the franchise and manufacturing pages.')}
+      </ul>
+    </div>
+  </section>`;
+}
+
+/* ================= 4. CONTIDERMA ================= */
+function contidermaPanel(){
+  return `<section class="panel active">
+    ${head(4,'Contiderma','contiderma.in &middot; derma PCD franchise. A full recovery and growth period.')}
+    <div class="srclabel">Google Search Console</div>
+    <div class="grid">
+      ${tile('Clicks',179,'up from 29',true,up('6x'))}
+      ${tile('Impressions','2,166','up from 530',true,up('4x'))}
+      ${tile('Click-through rate','8.3%','up from 5.5%',true,up('+2.8 pts'))}
+      ${tile('Brand search','#1','"contiderma" at position 1.4',true)}
+    </div>
+    <div class="card">
+      <h3>Daily clicks and impressions since September</h3>
+      <div class="cardnote">Contiderma moved from almost no search traffic in September to steady daily clicks, with a peak of 14 clicks on 3 November.</div>
+      ${chart('contiderma',1020)}
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Top searches</h3>
+        ${table(['Search term','Clicks','Pos.'],[['contiderma','78','1.4'],['contiderma products','34','1.5'],['meribliss soap','3','8.8'],['contiderma tablet','1','4.8'],['fenticort 16','0','5.4'],['xontico cream','0','8.5']])}
+      </div>
+      <div class="card">
+        <h3>Blogs and pages gaining visibility</h3>
+        ${table(['Page','Clicks','Impr.'],[['Best derma franchise company','4','226'],['10 best derma soap','3','223'],['Best derma products list','0','115'],['Derma franchise in Chandigarh','1','65'],['What is PCD pharma','0','55']])}
+      </div>
+    </div>
+    <div class="srclabel ga">Google Analytics</div>
+    <div class="grid">
+      ${tile('Sessions',948,'20 Oct to 3 Dec',true)}
+      ${tile('From Google search',318,'69% engaged, 53 sec average',true)}
+      ${tile('AI assistant visits',12,'67% engaged',true)}
+      ${tile('Referral visits',18,'from off-page links',true)}
+    </div>
+    <div class="srclabel cl">Microsoft Clarity</div>
+    <div class="grid">
+      ${tile('Real visits',671,'from 467 people',true)}
+      ${tile('Contact clicks',29,'plus 12 form submits and 5 quote requests',true)}
+      ${tile('Quick backs','18%','improved from 24% in October',true,up('better'))}
+      ${tile('Dead clicks','12%','improved from 18% in October',true,up('better'))}
+    </div>
+    <div class="srclabel sm">Semrush (India, 3 Dec)</div>
+    <div class="grid">
+      ${tile('Referring domains',286,'up from 247',true,up('+16%'))}
+      ${tile('Backlinks','2.6K','up from about 1.6K',true,up('+60%'))}
+      ${tile('Organic keywords',28,'+7.7% this month',true)}
+      ${tile('Speed score','89/100','1.6 s load, zero JavaScript errors',true)}
+    </div>
+    <div class="card">
+      <h3>Work completed</h3>
+      <ul class="checklist">
+        ${ok('<b>Security recovery:</b> cleared the unwanted pages left by the earlier security issue, sent removal requests in Search Console, and agreed a full recovery plan with the developer.')}
+        ${ok('<b>45 product URLs</b> cleaned up with 301 redirects, and one main version of the website set.')}
+        ${ok('<b>Meta tags optimised</b> on 123 product pages, 36 category titles, 36 category descriptions and all key pages.')}
+        ${ok('<b>Homepage content rewritten</b>, with FAQ, Organization and WebSite schema, and BlogPosting schema added to 7 older blogs.')}
+        ${ok('<b>7 new blogs:</b> Chandigarh, What is PCD pharma, Top derma companies, Haryana, Punjab, Winter skin care and Hair care PCD franchise. The products list was rebuilt as a hub page.')}
+        ${ok('<b>New phone number</b> updated on all 184 pages, with phone and email clicks tracked through Tag Manager.')}
+        ${ok('<b>About 25 off-page placements</b> since 12 November.')}
+      </ul>
+    </div>
+  </section>`;
+}
+
+/* ================= 5. AURAVISTA ================= */
+function auravistaPanel(){
+  return `<section class="panel active">
+    ${head(5,'Auravista Bioceuticals','auravistabioceuticals.com &middot; third party and private label cosmetics. Live from 14 October 2026.')}
+    <div class="grid">
+      ${tile('Google Business Profile','<span class="badge-live">Verified</span>','23 Nov, Plot 275, Phase 2, Panchkula',true)}
+      ${tile('Brand search','#1','homepage ranks first for the brand name',true)}
+      ${tile('Blogs published',8,'2 Nov to 1 Dec, about 2 a week',true)}
+      ${tile('Off-page placements','~70','since launch',true)}
+    </div>
+    <div class="srclabel">Google Search Console</div>
+    <div class="grid">
+      ${tile('Clicks',75,'14 Oct to 3 Dec',true)}
+      ${tile('Impressions',691,'565 of them in the last 3 weeks',true)}
+      ${tile('Brand clicks',27,'"auravista bioceuticals" and variants',true)}
+      ${tile('Growth','3x','56 clicks in the last 3 weeks vs 19 before',true,up('3x'))}
+    </div>
+    <div class="card">
+      <h3>First seven weeks in Google</h3>
+      <div class="cardnote">Clicks picked up strongly from 9 November, and 1 December was the best day so far with 8 clicks and 69 impressions.</div>
+      ${chart('auravista',0)}
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Google Business Profile since verification</h3>
+        ${table(['Metric','Value'],[['Customer interactions','30'],['People who viewed the profile','59'],['Google Maps, mobile','28'],['Google Search, desktop','15'],['Google Maps, desktop','10'],['Google Search, mobile','6']])}
+        <div class="cardnote" style="margin:10px 0 0">Verified on 23 November after arranging clear on-site proof with the client team (signage, logo and product display at Plot 275).</div>
+      </div>
+      <div class="card">
+        <h3>Google Analytics</h3>
+        ${table(['Channel','Sessions','Engaged'],[['Direct','397','23%'],['Google search','160','58%'],['Referral (off-page links)','48','58%'],['Social','28','75%'],['AI assistants','4','75%'],['<b>Total</b>','<b>640</b>','<b>37%</b>']])}
+        <div class="cardnote" style="margin:10px 0 0">Visitors from our off-page links stay 2 min 26 sec on average, the strongest of any channel. Microsoft Clarity is now live too, with very smooth behaviour: 5% dead clicks and 8% quick backs.</div>
+      </div>
+    </div>
+    <div class="srclabel sm">Semrush (India, 3 Dec)</div>
+    <div class="grid">
+      ${tile('Referring domains','1.5K','within 7 weeks of launch',true)}
+      ${tile('Backlinks','2.8K','within 7 weeks of launch',true)}
+      ${tile('New searches','growing','brow pencil manufacturer, cosmetic licence, private label skin care',true)}
+      ${tile('AI-ready content',8,'question-led blogs live',true)}
+    </div>
+    <div class="card">
+      <h3>Work completed</h3>
+      <ul class="checklist">
+        ${ok('<b>Full website audit of 81 pages</b>, with the brand name corrected across all titles and the logo, and all content cleaned up.')}
+        ${ok('<b>Keyword map of about 340 keywords</b> from Semrush India and a 19-blog content plan, with no keyword overlap between pages.')}
+        ${ok('<b>Meta titles and descriptions for all 66 live pages</b>, using the full brand name.')}
+        ${ok('<b>Homepage rewritten</b> around third party manufacturing and private label, with Organization and FAQ schema.')}
+        ${ok('<b>8 blogs:</b> about the factory, what Auravista makes, how Auravista works, best cosmetic manufacturers in India, how to start a cosmetic business, private label skin care business, starting a makeup brand without a factory, and cosmetic manufacturing licence.')}
+        ${ok('<b>Google Business Profile</b> set up, verified and active with description, services and weekly posts.')}
+        ${ok('<b>13 local business listings</b> with the same name, address and phone, supporting the verified profile.')}
+      </ul>
+    </div>
+  </section>`;
+}
+
+/* ================= 6. SERVOCARE GBP ================= */
+function gbpPanel(){
+  const R=[['Interactions',381,379,'+50.6%','+34.9%'],['Direction requests',169,184,'+16.6%','+30.5%'],['Calls',90,71,'+66.7%','+29.1%'],['Website clicks',77,77,'+102.6%','+26.2%'],['Chat clicks',45,47,'+181.2%','+95.8%']];
+  const mx=381;
+  return `<section class="panel active">
+    ${head(6,'Servocare &mdash; Google Business Profile','October and November 2026, compared with the same months last year. December is still being tracked by Google and will be in the next report.')}
+    <div class="srclabel gbp">Google Business Profile</div>
+    <div class="grid">
+      ${tile('Interactions &middot; Oct + Nov',760,'381 in October, 379 in November',true)}
+      ${tile('Calls',161,'90 in October, 71 in November',true)}
+      ${tile('Direction requests',353,'people planning a visit',true)}
+      ${tile('Chat clicks',92,'+181% and +96% vs last year',true,up('2x'))}
+    </div>
+    <div class="card">
+      <h3>October and November, with growth vs last year</h3>
+      <div class="mkey" style="margin-bottom:10px"><span class="o">October 2026</span><span>November 2026</span></div>
+      <div class="mbars">${R.map(r=>`<div class="mrow"><div>${r[0]}</div><div class="tracks"><div class="tr"><div class="fl o" data-w="${Math.round(r[1]/mx*100)}"></div></div><div class="tr"><div class="fl n" data-w="${Math.round(r[2]/mx*100)}"></div></div></div><div class="v">${r[1]} <span class="up" style="color:var(--good)">${r[3]}</span><br>${r[2]} <span style="color:var(--good)">${r[4]}</span></div></div>`).join('')}</div>
+    </div>
+    <div class="two-col">
+      <div class="card hlcard">
+        <h3>Highlights</h3>
+        <ul class="checklist">
+          ${ok('<b>Every action grew vs last year</b> in both months: calls, chats, directions and website clicks.')}
+          ${ok('<b>Chat clicks doubled</b> (+181% in October, +96% in November). Chat is now a strong way for partners to reach Servocare.')}
+          ${ok('<b>Website clicks doubled in October</b> (+102.6%), sending more partners to the brand websites.')}
+          ${ok('<b>Direction requests rose to 184 in November</b> (+30.5%), showing more people planning visits to the office.')}
+          ${ok('<b>Busiest day:</b> 14 October with 11 calls.')}
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Totals at a glance</h3>
+        ${table(['Action','October','November'],[['Interactions','381','379'],['Calls','90','71'],['Chat clicks','45','47'],['Direction requests','169','184'],['Website clicks','77','77']])}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ================= 7. OFF-PAGE ================= */
+function offpagePanel(){
+  return `<section class="panel active">
+    ${head(7,'Off-Page Work','Quality backlinks and brand mentions built in this period, and the method behind them. Every link is logged in a tracking sheet.')}
+    <div class="sheets">
+      <a class="sheet" href="${SHEETS.indigammy}" target="_blank" rel="noopener"><span class="ic">&#9638;</span><span><b>Indigammy sheet</b><small>Off-page tracking</small></span></a>
+      <a class="sheet" href="${SHEETS.contiderma}" target="_blank" rel="noopener"><span class="ic">&#9638;</span><span><b>Contiderma sheet</b><small>Off-page tracking</small></span></a>
+      <a class="sheet" href="${SHEETS.auravista}" target="_blank" rel="noopener"><span class="ic">&#9638;</span><span><b>Auravista sheet</b><small>Off-page tracking</small></span></a>
+    </div>
+    <div class="grid">
+      ${tile('Indigammy','~50','placements this period',true)}
+      ${tile('Contiderma','~25','placements since 12 Nov',true)}
+      ${tile('Auravista','~70','placements since launch',true)}
+      ${tile('Total','~145','new quality placements',true)}
+    </div>
+    <div class="card">
+      <h3>What was built, by type</h3>
+      ${table(['Type','Indigammy','Contiderma','Auravista','Purpose'],[
+        ['Brand profiles','8','17','26',T('High-authority profiles (DA up to 96) that confirm the brand is real and active.')],
+        ['Articles and guides','21','8','~10',T('Helpful articles on Medium, Blogger, Telegraph and similar platforms, each linking to the most relevant page.')],
+        ['PDF guides','8','&ndash;','4',T('Guides on Issuu, Scribd, Yumpu and Academia, read by buyers and researchers.')],
+        ['Q&amp;A answers','&ndash;','&ndash;','11',T('Expert answers on Quora and Reddit with the brand clearly named.')],
+        ['Local listings','&ndash;','&ndash;','13',T('Business directories with consistent name, address and phone, supporting Google Maps.')],
+        ['Blog promotion','10','&ndash;','8',T('Social posts that help new blogs get discovered faster.')],
+        ['Web 2.0 hub','2','&ndash;','1',T('One branded hub site per brand, such as indigammy.wordpress.com.')],
+      ])}
+    </div>
+    <div class="two-col">
+      <div class="card hlcard">
+        <h3>Our link-building method</h3>
+        <ul class="checklist">
+          ${ok('Every link goes to the page that matches its topic: franchise articles link to franchise pages, manufacturing guides to manufacturing pages.')}
+          ${ok('Anchor text mixes the brand name with B2B keywords, so the link profile grows naturally.')}
+          ${ok('Content comes first: every article and answer is useful to the reader on its own.')}
+          ${ok('Each platform\'s community rules are followed, so every placement is safe and long-lasting.')}
+          ${ok('Every placement is logged with its live URL, target page and date.')}
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Quality standards</h3>
+        <ul class="checklist">
+          ${ok('Only genuine platforms, no paid link schemes or link networks.')}
+          ${ok('Fully in line with Google\'s guidelines for links, reviews and Business Profiles.')}
+          ${ok('Original content for every placement, never copied between brands.')}
+          ${ok('Sister brands are kept on separate keywords, so they support each other rather than compete.')}
+          ${ok('Links build value over the following weeks, so this period\'s work will keep paying off in December.')}
+        </ul>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ================= 8. GROWTH PLAN ================= */
+function nextPanel(){
+  return `<section class="panel active">
+    ${head(8,'Growth Plan for December','Where the next gains will come from, building on the momentum of this period.')}
+    <div class="two-col">
+      <div class="card hlcard">
+        <h3>Indigammy</h3>
+        <ul class="checklist">
+          ${nx('Turn the 204 B2B search terms already on page 1 into more clicks with sharper titles and descriptions.')}
+          ${nx('Add question-led pages for the buyer questions still unanswered, to win more AI Overview and AI assistant mentions.')}
+          ${nx('Continue clean off-page work towards the franchise and manufacturing pages.')}
+        </ul>
+      </div>
+      <div class="card hlcard">
+        <h3>Contiderma</h3>
+        <ul class="checklist">
+          ${nx('Product schema upgrade with the developer, for richer product results in Google.')}
+          ${nx('Heading (H1) improvements on the homepage and 36 category pages.')}
+          ${nx('Get more product pages showing in Google and keep growing off-page links to the franchise pages.')}
+        </ul>
+      </div>
+      <div class="card hlcard">
+        <h3>Auravista</h3>
+        <ul class="checklist">
+          ${nx('Complete the Google Business Profile with phone number, real factory photos and client reviews.')}
+          ${nx('Continue the blog plan at about 2 posts a week and grow searches for third party and private label terms.')}
+          ${nx('Set up Clarity smart events to track chat and form activity from the start.')}
+        </ul>
+      </div>
+      <div class="card hlcard">
+        <h3>All websites</h3>
+        <ul class="checklist">
+          ${nx('Smart spam filter on enquiry forms, so the lead list stays clean for the sales team.')}
+          ${nx('Lead tracking as key events in Analytics, to see exactly which pages and links bring B2B enquiries.')}
+          ${nx('Servocare GBP: regular posts and photos to keep calls and chats growing into December.')}
+        </ul>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------------- shell ---------------- */
+const state={active:0};
+function renderSteps(){ const nav=document.getElementById('steps'); nav.innerHTML=SECTIONS.map((s,i)=>`<button data-i="${i}" class="${i===state.active?'active':(i<state.active?'done':'')}"><span class="n">${i<state.active?'&#10003;':i+1}</span><span class="label">${s.label}</span></button>`).join(''); [...nav.querySelectorAll('button')].forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i))); }
+function footNav(i){ const dots=SECTIONS.map((s,x)=>`<span class="${x===i?'active':''}"></span>`).join(''); return `<div class="footnav"><button class="footbtn" ${i===0?'disabled':''} onclick="go(${i-1})">&#8592; Back</button><div class="footdots">${dots}</div><button class="footbtn" ${i===SECTIONS.length-1?'disabled':''} onclick="go(${i+1})">Next &#8594;</button></div>`; }
+function runAnim(){
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cnt').forEach(el=>{ const to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0); const show=v=>{el.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString('en-IN');}; if(reduce||!to){show(to);return;} const t0=performance.now(); const step=n=>{const k=Math.min(1,(n-t0)/1100),e=1-Math.pow(1-k,3); show(to*e); if(k<1) requestAnimationFrame(step);}; requestAnimationFrame(step); });
+  document.querySelectorAll('.chart .draw').forEach(p=>{ try{ p.style.setProperty('--len', Math.ceil(p.getTotalLength())); }catch(e){} });
+  document.querySelectorAll('.barfill[data-w], .fl[data-w]').forEach((el,i)=>{ if(reduce){el.style.width=el.dataset.w+'%';return;} setTimeout(()=>{el.style.width=el.dataset.w+'%';},200+i*80); });
+}
+function go(i){ if(i<0||i>=SECTIONS.length) return; state.active=i; document.getElementById('main').innerHTML=SECTIONS[i].fn()+footNav(i); renderSteps(); window.scrollTo({top:0,behavior:'smooth'}); requestAnimationFrame(runAnim); try{localStorage.setItem('dec_report2_step',i);}catch(e){} }
+function setThemeLabel(){ const cur=document.documentElement.getAttribute('data-theme'); document.getElementById('themeLabel').textContent=cur==='dark'?'Dark':(cur==='light'?'Light':'System theme'); }
+function initTheme(){ let saved=null; try{saved=localStorage.getItem('dec_report_theme');}catch(e){} if(saved) document.documentElement.setAttribute('data-theme',saved); setThemeLabel();
+  document.getElementById('themeToggle').addEventListener('click',()=>{ const cur=document.documentElement.getAttribute('data-theme'); const next=cur==='dark'?'light':(cur==='light'?null:'dark'); if(next) document.documentElement.setAttribute('data-theme',next); else document.documentElement.removeAttribute('data-theme'); try{ next?localStorage.setItem('dec_report_theme',next):localStorage.removeItem('dec_report_theme'); }catch(e){} setThemeLabel(); }); }
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') go(state.active+1); if(e.key==='ArrowLeft') go(state.active-1); });
+(function(){ let s=0; try{ const v=localStorage.getItem('dec_report2_step'); if(v!==null) s=+v; }catch(e){} initTheme(); go(Math.max(0,Math.min(SECTIONS.length-1,s))||0); })();
+</script>
+</body>
+</html>
